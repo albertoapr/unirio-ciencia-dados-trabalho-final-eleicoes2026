@@ -15,7 +15,7 @@ import pandas as pd
 class TestPipelineNotebook(unittest.TestCase):
     def test_base_unica_em_blocos(self):
         notebook = json.loads((Path(__file__).resolve().parents[1] /
-                               "Eleicoes2026_Zenodo.ipynb").read_text(encoding="utf-8"))
+                               "Eleicoes2026_AlbertoPaulino.ipynb").read_text(encoding="utf-8"))
         codigos = []
         for i, cell in enumerate(notebook["cells"]):
             if cell["cell_type"] == "code":

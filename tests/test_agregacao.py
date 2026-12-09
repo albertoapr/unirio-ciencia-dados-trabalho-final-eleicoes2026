@@ -12,7 +12,7 @@ import pandas as pd
 class TestAgregacaoMunicipal(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        notebook = json.loads((Path(__file__).resolve().parents[1] / "Eleicoes2026_Zenodo.ipynb").read_text(encoding="utf-8"))
+        notebook = json.loads((Path(__file__).resolve().parents[1] / "Eleicoes2026_AlbertoPaulino.ipynb").read_text(encoding="utf-8"))
         cell = next(c for c in notebook["cells"] if c.get("metadata", {}).get("id") == "sEOjvT4LFUEc" or c.get("id") == "sEOjvT4LFUEc")
         tree = ast.parse("".join(cell["source"]))
         # Carrega a função real do notebook, sem executar o bloco de exibição.

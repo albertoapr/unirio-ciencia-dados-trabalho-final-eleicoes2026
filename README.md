@@ -74,7 +74,7 @@ Os resultados do TSE são agregados por zona e município. Como o voto é secret
 
 ~~~text
 .
-├── Eleicoes2026_Zenodo.ipynb
+├── Eleicoes2026_AlbertoPaulino.ipynb
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
@@ -106,7 +106,7 @@ Os resultados do TSE são agregados por zona e município. Como o voto é secret
 
 ### Google Colab
 
-[![Abrir no Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/albertoapr/unirio-ciencia-dados-trabalho-final-eleicoes2026/blob/main/Eleicoes2026_Zenodo.ipynb)
+[![Abrir no Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/albertoapr/unirio-ciencia-dados-trabalho-final-eleicoes2026/blob/main/Eleicoes2026_AlbertoPaulino.ipynb)
 
 1. Abra o notebook pelo botão **Open in Colab** acima.
 2. Execute as células em ordem.

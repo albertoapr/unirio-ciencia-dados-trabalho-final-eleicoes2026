@@ -10,7 +10,7 @@ import pandas as pd
 class TestLassoRegional(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.nb = json.loads((Path(__file__).resolve().parents[1] / "Eleicoes2026_Zenodo.ipynb").read_text(encoding="utf-8"))
+        cls.nb = json.loads((Path(__file__).resolve().parents[1] / "Eleicoes2026_AlbertoPaulino.ipynb").read_text(encoding="utf-8"))
         cell = next(c for c in cls.nb["cells"] if c.get("metadata", {}).get("id") == "mcaDFJGqe_tM")
         tree = ast.parse("".join(cell["source"]))
         ns = {"pd": pd, "np": np}

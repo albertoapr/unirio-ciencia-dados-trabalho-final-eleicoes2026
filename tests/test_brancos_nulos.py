@@ -8,7 +8,7 @@ import numpy as np
 
 class TestBrancosNulos(unittest.TestCase):
     def test_turno_e_ausencia(self):
-        nb = json.loads((Path(__file__).resolve().parents[1] / "Eleicoes2026_Zenodo.ipynb").read_text(encoding="utf-8"))
+        nb = json.loads((Path(__file__).resolve().parents[1] / "Eleicoes2026_AlbertoPaulino.ipynb").read_text(encoding="utf-8"))
         cell = next(c for c in nb["cells"] if (c.get("metadata", {}).get("id") or c.get("id")) == "hrBtgemG9PK_")
         tree = ast.parse("".join(cell["source"]))
         body = [x for x in tree.body if isinstance(x, ast.FunctionDef) or (

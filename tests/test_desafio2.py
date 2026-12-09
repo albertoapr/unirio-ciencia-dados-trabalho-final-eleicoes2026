@@ -15,7 +15,7 @@ import pandas as pd
 class TestDesafio2(unittest.TestCase):
     def test_pipeline(self):
         nb = json.loads((Path(__file__).resolve().parents[1] /
-                         "Eleicoes2026_Zenodo.ipynb").read_text(encoding="utf-8"))
+                         "Eleicoes2026_AlbertoPaulino.ipynb").read_text(encoding="utf-8"))
         codigos = [c for c in nb["cells"] if c["cell_type"] == "code"
                    and c["metadata"].get("id","").startswith("d2-code-")]
         self.assertEqual(len(codigos),6)

@@ -10,7 +10,7 @@ class TestDesafio3(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         nb = json.loads((Path(__file__).resolve().parents[1] /
-                         "Eleicoes2026_Zenodo.ipynb").read_text(encoding="utf-8"))
+                         "Eleicoes2026_AlbertoPaulino.ipynb").read_text(encoding="utf-8"))
         cells = [c for c in nb["cells"] if c["metadata"].get("id","").startswith("d3-code-")]
         assert len(cells) == 6
         ns = {"np":np,"pd":pd}
