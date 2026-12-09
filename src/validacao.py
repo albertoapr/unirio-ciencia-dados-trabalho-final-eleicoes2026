@@ -65,15 +65,20 @@ def extrair_zip(path, raw, nomes, max_depth=3):
                     parcial.replace(destino)
                     encontrados.add(nome)
                     faltantes.pop(base.casefold())
+                except (OSError, ValueError, RuntimeError, zipfile.BadZipFile) as erro:
+                    print(f"[ZIP] Ignorando {membro.filename}: {erro}", flush=True)
                 finally:
                     parcial.unlink(missing_ok=True)
             elif base.lower().endswith(".zip") and depth < max_depth:
-                with tempfile.TemporaryDirectory(dir=raw) as pasta:
-                    nested = Path(pasta) / "nested.zip"
-                    with pacote.open(membro) as origem, nested.open("wb") as saida:
-                        shutil.copyfileobj(origem, saida, 8 * 1024 * 1024)
-                    with zipfile.ZipFile(nested) as sub:
-                        visitar(sub, depth + 1)
+                try:
+                    with tempfile.TemporaryDirectory(dir=raw) as pasta:
+                        nested = Path(pasta) / "nested.zip"
+                        with pacote.open(membro) as origem, nested.open("wb") as saida:
+                            shutil.copyfileobj(origem, saida, 8 * 1024 * 1024)
+                        with zipfile.ZipFile(nested) as sub:
+                            visitar(sub, depth + 1)
+                except (OSError, ValueError, RuntimeError, zipfile.BadZipFile) as erro:
+                    print(f"[ZIP] Ignorando pacote {membro.filename}: {erro}", flush=True)
     with zipfile.ZipFile(path) as pacote:
         visitar(pacote, 0)
     return encontrados

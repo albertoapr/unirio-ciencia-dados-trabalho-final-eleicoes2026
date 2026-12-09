@@ -207,20 +207,9 @@ def obter_dados(raw, cache=None, conexoes=4, simultaneos=3, tentativas=5, fonte_
                     registrar(nome, "ZENODO", info)
                 else:
                     # Um ZIP pode conter apenas parte das três fontes.
-                    try:
-                        encontrados = extrair_zip(path, raw, faltantes.copy())
-                    except Exception:
-                        path.unlink(missing_ok=True)
-                        # Arquivos já extraídos e validados são preservados.
-                        encontrados = set()
-                        for nome in faltantes.copy():
-                            try:
-                                validar_csv(raw / nome)
-                                encontrados.add(nome)
-                            except (OSError, ValueError):
-                                pass
-                        if not encontrados:
-                            raise
+                    encontrados = extrair_zip(path, raw, faltantes.copy())
+                    if not encontrados:
+                        raise ValueError(f"ZIP sem CSV nacional válido: {key}")
                     for nome in sorted(encontrados):
                         registrar(nome, "ZENODO", info)
             except Exception as erro:
