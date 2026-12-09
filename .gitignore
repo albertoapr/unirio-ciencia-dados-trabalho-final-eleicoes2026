@@ -3,4 +3,15 @@ __pycache__/
 *.py[cod]
 .env
 .DS_Store
-results/models/
+/data/raw/*
+!/data/raw/.gitkeep
+/data/downloads/*
+!/data/downloads/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/results/figures/*
+!/results/figures/.gitkeep
+/results/tables/*
+!/results/tables/.gitkeep
+/results/models/*
+!/results/models/.gitkeep

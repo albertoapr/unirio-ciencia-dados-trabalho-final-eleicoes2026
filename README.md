@@ -30,7 +30,9 @@ O pacote contém:
 | `votacao_partido_munzona_2026_BRASIL.csv` | Votos nominais e de legenda por partido para Deputado Federal e Deputado Estadual/Distrital. |
 | `detalhe_votacao_munzona_2026_BRASIL.csv` | Eleitores aptos, comparecimento, abstenções, votos brancos e nulos por cargo. |
 
-O notebook consulta a API pública do Zenodo e baixa os arquivos automaticamente para `data/raw/`. A extração reconhece subpastas e arquivos ZIP aninhados. Caso algum CSV não esteja disponível no depósito, o notebook utiliza como contingência o ZIP correspondente no CDN oficial do TSE. Os downloads grandes são feitos em blocos e podem ser retomados ao reexecutar a célula. Não é necessário montar o Google Drive nem fazer upload manual dos CSVs. Os arquivos locais já existentes são reutilizados.
+A aquisição é modular: consulta o catálogo oficial do TSE (API CKAN e página HTML), baixa até três arquivos em paralelo, com até quatro conexões por arquivo usando aria2 quando disponível, e consulta o Zenodo para os CSVs ainda ausentes. Sem aria2, utiliza Python com retomada HTTP e novas tentativas. Arquivos locais válidos são reutilizados. Os ZIPs e parciais são mantidos em `data/downloads/`; os CSVs são extraídos para `data/raw/` com validação de colunas e CRC na extração. O manifesto `data/raw/manifesto_download.json` registra fonte, URL (quando conhecida), data, SHA-256, tamanho e métricas de transferência; o resumo é salvo em `results/tables/downloads.csv`. A validação estrutural não substitui as auditorias eleitorais. O cache é local à sessão do Colab e pode desaparecer ao encerrar a máquina virtual.
+
+Por padrão, `FONTE_PRINCIPAL = 'TSE'`. Para priorizar a versão fixa do Zenodo, escolha `'ZENODO'` e utilize uma pasta de dados vazia. O fallback pode misturar origens; confira o manifesto antes de comparar resultados. Não há medição real de desempenho publicada ainda.
 
 ## Construção da base
 
@@ -56,20 +58,29 @@ Os resultados do TSE são agregados por zona e município. Como o voto é secret
 
 ## Estrutura do repositório
 
-```text
+~~~text
 .
 ├── Eleicoes2026_Zenodo.ipynb
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
+├── src/
+│   ├── __init__.py
+│   ├── downloader.py
+│   ├── tse.py
+│   ├── zenodo.py
+│   └── validacao.py
+├── tests/
+│   └── test_download.py
 ├── data/
-│   ├── raw/          # CSVs originais baixados do Zenodo
-│   └── processed/    # Bases construídas pelo notebook
+│   ├── raw/
+│   ├── downloads/
+│   └── processed/
 └── results/
     ├── figures/
     ├── tables/
     └── models/
-```
+~~~
 
 ## Como executar
 
@@ -79,16 +90,17 @@ Os resultados do TSE são agregados por zona e município. Como o voto é secret
 
 1. Abra o notebook pelo botão **Open in Colab** acima.
 2. Execute as células em ordem.
-3. O notebook cria a estrutura de diretórios e consulta o registro Zenodo `24991114`.
-4. Os CSVs são extraídos do Zenodo para `data/raw/`. Se algum estiver ausente, o notebook baixa o ZIP correspondente do CDN oficial do TSE; transferências interrompidas podem ser retomadas reexecutando a célula.
-5. Continue a execução para construir as bases e gerar os resultados.
+3. O notebook localiza ou clona automaticamente os módulos do projeto e prepara o aria2 quando possível.
+4. O TSE é consultado primeiro; arquivos faltantes são procurados no Zenodo. Downloads interrompidos podem ser retomados na mesma sessão.
+5. Continue a execução para construir as bases e gerar os resultados. A função de exportação salva CSV e, por padrão, Parquet.
 
 ### Execução local
 
 1. Clone este repositório.
 2. Instale as dependências: `pip install -r requirements.txt`.
 3. Abra o notebook a partir da raiz do projeto no Jupyter, JupyterLab ou VS Code.
-4. Execute as células em ordem. Na ausência dos CSVs locais, o notebook tenta primeiro o Zenodo e, se necessário, consulta o CDN oficial do TSE.
+4. Execute as células em ordem. Instale aria2 pelo gerenciador de pacotes do sistema se desejar downloads segmentados; sem ele, Python funciona como alternativa.
+5. Para executar os testes locais sem internet: `python -m unittest discover -s tests -v`.
 
 A primeira obtenção dos dados requer conexão com a internet.
 
