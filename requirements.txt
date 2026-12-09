@@ -5,3 +5,5 @@ openpyxl
 jupyter
 ipykernel
 pyarrow
+plotly>=5.15
+threadpoolctl

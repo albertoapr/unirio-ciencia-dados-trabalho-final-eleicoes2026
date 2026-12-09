@@ -40,7 +40,7 @@ A base principal possui uma linha por zona eleitoral de um município. A chave d
 
 As transformações consideram, entre outras regras descritas no enunciado, a exclusão do exterior e de zonas com menos de 1.000 eleitores aptos, a soma de votos por partido, o cálculo de percentuais sobre votos válidos, a classificação dos partidos em espectros políticos e a agregação municipal por médias ponderadas.
 
-Todo o processamento científico está no notebook, com subseções numeradas e comentários em português. A refatoração lê candidatos e partidos em blocos de 100 mil linhas, mantém somente as colunas necessárias, acumula resultados agregados, libera intermediários e limita os modelos a um processo por padrão. A exportação Excel é opcional. A análise considera os partidos individualmente, e não as federações. A política de trânsito segue a reconstrução anterior; quando o indicador não existe, a conciliação deve ser verificada. A classificação OUTROS é nacional antes do filtro de zonas pequenas. Os pesos de brancos e nulos usam votos totais e a abstenção usa aptos do respectivo turno. Divergências são mantidas ausentes quando não conciliadas. A integração populacional e os desafios 2 e 3 continuam pendentes.
+Todo o processamento científico está no notebook, com subseções numeradas e comentários em português. A refatoração lê candidatos e partidos em blocos de 100 mil linhas, mantém somente as colunas necessárias, acumula resultados agregados, libera intermediários e limita os modelos a um processo por padrão. A exportação Excel é opcional. A análise considera os partidos individualmente, e não as federações. A política de trânsito segue a reconstrução anterior; quando o indicador não existe, a conciliação deve ser verificada. A classificação OUTROS é nacional antes do filtro de zonas pequenas. Os pesos de brancos e nulos usam votos totais e a abstenção usa aptos do respectivo turno. Divergências são mantidas ausentes quando não conciliadas. A integração populacional e o Desafio 3 continuam pendentes. O Desafio 2 está implementado na seção 6.
 
 Os dados processados são salvos em `data/processed/`; gráficos, tabelas e demais resultados são organizados em `results/`.
 
@@ -53,6 +53,12 @@ Os dados processados são salvos em `data/processed/`; gráficos, tabelas e dema
 | 3. Mudança entre turnos | Regressão logística com regularização |
 
 O notebook documenta a construção dos dados, os experimentos e as análises desenvolvidas pelo grupo. O relatório final deve apresentar, para cada desafio, enquadramento, hipóteses, modelos, experimento, resultados e respostas às perguntas propostas.
+
+## Desafio 2 — Perfil eleitoral das cidades
+
+A seção 6 aplica PCA aos 15 percentuais ideológicos do primeiro turno, padroniza as variáveis e retém pelo menos 80% da variância (mínimo de dois componentes). Compara k-médias para k de 2 a 8 pela silhueta em amostra fixa de até 1.500 municípios e apresenta perfis médios, cargas e cobertura. Municípios com pelo menos três cargos válidos são modelados; os demais continuam pesquisáveis sem grupo. A imputação por cargo utiliza um perfil mediano normalizado, apenas no modelo. A análise de sensibilidade compara os casos completos via ARI.
+
+O arquivo `results/figures/desafio2_perfil_eleitoral.html` é gerado ao executar a seção 6. É um painel autônomo com busca de cidade, plano CP1 × CP2, ternário presidencial e grupos. As tabelas de diagnóstico são geradas em `results/tables/d2_*.csv`; a base `data/processed/perfis_municipais_desafio2.csv` (e Parquet, se habilitado) conserva a chave municipal e `GRUPO_D2` para o Desafio 3. A execução com dados reais é necessária para conhecer a variância, o k selecionado e os perfis efetivos.
 
 ## Limites de interpretação
 
