@@ -83,7 +83,8 @@ Os resultados do TSE são agregados por zona e município. Como o voto é secret
 │   ├── test_agregacao.py
 │   ├── test_brancos_nulos.py
 │   ├── test_lasso_regional.py
-│   └── test_pipeline_notebook.py
+│   ├── test_pipeline_notebook.py
+│   └── test_desafio2.py
 ├── data/
 │   ├── raw/
 │   ├── downloads/

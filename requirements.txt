@@ -7,3 +7,4 @@ ipykernel
 pyarrow
 plotly>=5.15
 threadpoolctl
+packaging
