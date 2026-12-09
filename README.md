@@ -40,7 +40,7 @@ A base principal possui uma linha por zona eleitoral de um município. A chave d
 
 As transformações consideram, entre outras regras descritas no enunciado, a exclusão do exterior e de zonas com menos de 1.000 eleitores aptos, a soma de votos por partido, o cálculo de percentuais sobre votos válidos, a classificação dos partidos em espectros políticos e a agregação municipal por médias ponderadas.
 
-Todo o processamento científico está no notebook, com subseções numeradas e comentários em português. A refatoração lê candidatos e partidos em blocos de 100 mil linhas, mantém somente as colunas necessárias, acumula resultados agregados, libera intermediários e limita os modelos a um processo por padrão. A exportação Excel é opcional. A política de trânsito segue a reconstrução anterior; quando o indicador não existe, a conciliação deve ser verificada. A classificação OUTROS é nacional antes do filtro de zonas pequenas. Os pesos de brancos e nulos usam votos totais e a abstenção usa aptos do respectivo turno. Divergências são mantidas ausentes quando não conciliadas. A integração populacional e os desafios 2 e 3 continuam pendentes.
+Todo o processamento científico está no notebook, com subseções numeradas e comentários em português. A refatoração lê candidatos e partidos em blocos de 100 mil linhas, mantém somente as colunas necessárias, acumula resultados agregados, libera intermediários e limita os modelos a um processo por padrão. A exportação Excel é opcional. A análise considera os partidos individualmente, e não as federações. A política de trânsito segue a reconstrução anterior; quando o indicador não existe, a conciliação deve ser verificada. A classificação OUTROS é nacional antes do filtro de zonas pequenas. Os pesos de brancos e nulos usam votos totais e a abstenção usa aptos do respectivo turno. Divergências são mantidas ausentes quando não conciliadas. A integração populacional e os desafios 2 e 3 continuam pendentes.
 
 Os dados processados são salvos em `data/processed/`; gráficos, tabelas e demais resultados são organizados em `results/`.
 
@@ -73,7 +73,11 @@ Os resultados do TSE são agregados por zona e município. Como o voto é secret
 │   ├── zenodo.py
 │   └── validacao.py
 ├── tests/
-│   └── test_download.py
+│   ├── test_download.py
+│   ├── test_agregacao.py
+│   ├── test_brancos_nulos.py
+│   ├── test_lasso_regional.py
+│   └── test_pipeline_notebook.py
 ├── data/
 │   ├── raw/
 │   ├── downloads/
