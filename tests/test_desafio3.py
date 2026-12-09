@@ -69,3 +69,15 @@ class TestDesafio3(unittest.TestCase):
         p=modelo.predict_proba(X.iloc[teste])[:,1]
         self.assertGreater(self.ns["metricas_d3"](y.iloc[teste],p>=limiar,p)["AUC_ROC"],0.8)
         self.assertIsNone(self.dividir(pd.Series([0]*99+[1])))
+
+    def test_limiar_equivalente_busca_exaustiva(self):
+        from sklearn.metrics import f1_score
+        rng=np.random.default_rng(8)
+        y=rng.integers(0,2,120)
+        p=np.round(rng.random(120),2)
+        candidatos=np.unique(np.r_[np.linspace(.05,.95,19),p,.5])
+        esperado=max(candidatos,key=lambda t:(
+            f1_score(y,p>=t,zero_division=0),-abs(t-.5),-t))
+        limiar,f1=self.limiar(y,p)
+        self.assertAlmostEqual(f1,f1_score(y,p>=esperado,zero_division=0))
+        self.assertAlmostEqual(f1,f1_score(y,p>=limiar,zero_division=0))
