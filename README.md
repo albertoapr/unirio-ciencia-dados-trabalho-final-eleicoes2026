@@ -40,7 +40,7 @@ A base principal possui uma linha por zona eleitoral de um município. A chave d
 
 As transformações consideram, entre outras regras descritas no enunciado, a exclusão do exterior e de zonas com menos de 1.000 eleitores aptos, a soma de votos por partido, o cálculo de percentuais sobre votos válidos, a classificação dos partidos em espectros políticos e a agregação municipal por médias ponderadas.
 
-Todo o processamento científico está no notebook, com subseções numeradas e comentários em português. A refatoração lê candidatos e partidos em blocos de 100 mil linhas, mantém somente as colunas necessárias, acumula resultados agregados, libera intermediários e limita os modelos a um processo por padrão. A exportação Excel é opcional. A análise considera os partidos individualmente, e não as federações. A política de trânsito segue a reconstrução anterior; quando o indicador não existe, a conciliação deve ser verificada. A classificação OUTROS é nacional antes do filtro de zonas pequenas. Os pesos de brancos e nulos usam votos totais e a abstenção usa aptos do respectivo turno. Divergências são mantidas ausentes quando não conciliadas. A integração populacional do IBGE continua pendente. Os desafios 1, 2 e 3 estão implementados nas seções 5, 6 e 7, respectivamente.
+Todo o processamento científico está no notebook, com subseções numeradas e comentários em português. A refatoração lê candidatos e partidos em blocos de 100 mil linhas, mantém somente as colunas necessárias, acumula resultados agregados, libera intermediários e limita os modelos a um processo por padrão. A exportação Excel é opcional. A análise considera os partidos individualmente, e não as federações. A política de trânsito segue a reconstrução anterior; quando o indicador não existe, a conciliação deve ser verificada. A classificação OUTROS é nacional antes do filtro de zonas pequenas. Os pesos de brancos e nulos usam votos totais e a abstenção usa aptos do respectivo turno. Divergências são mantidas ausentes quando não conciliadas. A integração populacional está implementada via SIDRA e tabela TSE–IBGE; a cobertura deve ser conferida na execução. Os desafios 1, 2 e 3 estão implementados nas seções 5, 6 e 7, respectivamente.
 
 Os dados processados são salvos em `data/processed/`; gráficos, tabelas e demais resultados são organizados em `results/`.
 
@@ -134,3 +134,7 @@ A primeira obtenção dos dados requer conexão com a internet.
 ---
 
 Este README apresenta o escopo e a metodologia definidos na descrição do trabalho. As hipóteses efetivamente apoiadas, decisões experimentais, resultados e conclusões devem refletir os experimentos realizados pelo grupo.
+
+## Revisão para entrega
+
+A revisão corrige o percentual de capitais, utiliza os nominais da fonte partidária para cargos proporcionais, acrescenta população do IBGE, LASSO por partido × cargo, erros por zona e verificações finais. A execução revisada ainda deve ser validada. Consulte `docs/Resultados_execucao_anterior.md`, `docs/Relatorio_preliminar.md` e `docs/Registro_Uso_IA.md`.
