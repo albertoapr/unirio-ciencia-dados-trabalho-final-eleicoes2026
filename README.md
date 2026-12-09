@@ -30,7 +30,7 @@ O pacote contém:
 | `votacao_partido_munzona_2026_BRASIL.csv` | Votos nominais e de legenda por partido para Deputado Federal e Deputado Estadual/Distrital. |
 | `detalhe_votacao_munzona_2026_BRASIL.csv` | Eleitores aptos, comparecimento, abstenções, votos brancos e nulos por cargo. |
 
-O notebook consulta a API pública do Zenodo e baixa os arquivos automaticamente para `data/raw/`. Não é necessário montar o Google Drive nem fazer upload manual dos CSVs. Os arquivos locais já existentes são reutilizados.
+O notebook consulta a API pública do Zenodo e baixa os arquivos automaticamente para `data/raw/`. A extração reconhece subpastas e arquivos ZIP aninhados. Caso algum CSV não esteja disponível no depósito, o notebook utiliza como contingência o ZIP correspondente no CDN oficial do TSE. Os downloads grandes são feitos em blocos e podem ser retomados ao reexecutar a célula. Não é necessário montar o Google Drive nem fazer upload manual dos CSVs. Os arquivos locais já existentes são reutilizados.
 
 ## Construção da base
 
@@ -79,15 +79,16 @@ Os resultados do TSE são agregados por zona e município. Como o voto é secret
 
 1. Abra o notebook pelo botão **Open in Colab** acima.
 2. Execute as células em ordem.
-3. O notebook cria a estrutura de diretórios, consulta o registro Zenodo `24991114` e baixa os três CSVs para `data/raw/`, caso ainda não estejam disponíveis.
-4. Continue a execução para construir as bases e gerar os resultados.
+3. O notebook cria a estrutura de diretórios e consulta o registro Zenodo `24991114`.
+4. Os CSVs são extraídos do Zenodo para `data/raw/`. Se algum estiver ausente, o notebook baixa o ZIP correspondente do CDN oficial do TSE; transferências interrompidas podem ser retomadas reexecutando a célula.
+5. Continue a execução para construir as bases e gerar os resultados.
 
 ### Execução local
 
 1. Clone este repositório.
 2. Instale as dependências: `pip install -r requirements.txt`.
 3. Abra o notebook a partir da raiz do projeto no Jupyter, JupyterLab ou VS Code.
-4. Execute as células em ordem. Na ausência dos CSVs locais, o notebook os obtém automaticamente do Zenodo.
+4. Execute as células em ordem. Na ausência dos CSVs locais, o notebook tenta primeiro o Zenodo e, se necessário, consulta o CDN oficial do TSE.
 
 A primeira obtenção dos dados requer conexão com a internet.
 
